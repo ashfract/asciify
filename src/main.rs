@@ -136,10 +136,11 @@ mod tests {
 
     #[test]
     fn fetch_image_test() {
-        let args = Args::parse_from([
-            "ascii_art_generator",
-            "/home/callum/dev/ascii_art_generator/tests/fixtures/sample1.png",
-        ]);
+        let fixture_path = format!(
+            "{}/tests/fixtures/sample1.png",
+            env!("CARGO_MANIFEST_DIR")
+        );
+        let args = Args::parse_from(["ascii_art_generator", &fixture_path]);
         let gray_img = fetch_image(args).unwrap();
         let raw = gray_img.into_raw();
 
